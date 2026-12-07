@@ -1,17 +1,60 @@
-# smart_queue_management_system
+# QueueEase — Smart Queue Management System
 
-A new Flutter project.
+Full-stack mobile queue management platform built with **Flutter (GetX)**, **Node.js + Express**, **PostgreSQL**, **Socket.io**, and **Firebase Auth / FCM**.
 
-## Getting Started
+## Project Structure
 
-This project is a starting point for a Flutter application.
+```
+.
+├─ backend/                 # Node.js + Express + PostgreSQL + Socket.io API
+│  ├─ src/
+│  │  ├─ config/            # env, pg Pool + transactions, Firebase Admin
+│  │  ├─ db/                # SQL migrations & seed data
+│  │  ├─ middleware/        # Firebase Auth verification, role guards, error handler
+│  │  ├─ services/          # Queue engine, Socket.io, FCM notifications, Admin reports
+│  │  ├─ controllers/       # Route handlers
+│  │  ├─ routes/            # /auth, /organizations, /tokens, /admin
+│  │  └─ jobs/              # node-cron no-show auto-skip & daily cleanup
+│  └─ tests/                # Backend unit & HTTP integration tests
+└─ lib/                     # QueueEase Flutter app (User + Admin)
+   ├─ core/                 # Theme (#2563EB, Inter, M3), constants, Dio, Socket.io
+   ├─ models/               # AppUser, Organization, ServiceItem, QueueToken, Admin models
+   ├─ services/             # AuthService, QueueApiService (live + offline demo fallback), NotificationService
+   ├─ controllers/          # GetX controllers (Auth, Home, Token, Admin)
+   ├─ widgets/              # Reusable cards, buttons, status chips, empty/error states
+   └─ screens/              # Auth, User (Home, Services, Book, My Token, History, Profile), Admin
+```
 
-A few resources to get you started if this is your first Flutter project:
+## Quick Start
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+### 1. Backend (`backend/`)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+cd backend
+cp .env.example .env
+npm install
+npm run migrate
+npm run seed
+npm run dev
+```
+
+Run backend tests:
+
+```bash
+npm test
+```
+
+### 2. Flutter App (`lib/`)
+
+```bash
+flutter pub get
+flutter run
+```
+
+To point the Flutter app at a custom server URL (default is `http://10.0.2.2:4000/api` on Android emulator and `http://localhost:4000/api` elsewhere):
+
+```bash
+flutter run --dart-define=API_BASE_URL=http://<YOUR_LOCAL_IP>:4000/api
+```
+
+> If no backend server is running locally yet, QueueEase automatically enters **Demo Mode** on connection error so all User and Admin screens can still be explored end to end.
